@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The CAT Codex — A Teaching Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ebd9;
+  --paper-2:#ebe0c8;
+  --ink:#142028;
+  --ink-soft:#36444f;
+  --ink-faint:#677584;
+  --rust:#b8462a;
+  --rust-deep:#8a3520;
+  --teal:#1f6b6b;
+  --teal-deep:#144848;
+  --wine:#7a1f3d;
+  --wine-deep:#52132a;
+  --forest:#2d5236;
+  --forest-deep:#1a3522;
+  --navy:#1d3f6e;
+  --navy-deep:#102849;
+  --copper:#a85a2a;
+  --plum:#5e2a52;
+  --bronze:#8a6a2a;
+  --slate:#3d4858;
+  --burgundy:#6e1f2a;
+  --purple:#4a2867;
+  --ochre:#c89b3c;
+  --olive:#5a6b3e;
+  --rule:#c5b698;
+  --rule-soft:#dbcdaf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Fraunces',Georgia,serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:17px;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(184,70,42,.05) 0%, transparent 42%),
+    radial-gradient(circle at 82% 82%, rgba(31,107,107,.05) 0%, transparent 42%);
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:.55;
+}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:80px 48px 64px;
+  position:relative;z-index:2;
+}
+@media (max-width:760px){.wrap{padding:48px 22px 48px}}
+
+header.masthead{
+  border-bottom:2px solid var(--ink);
+  padding-bottom:36px;
+  margin-bottom:48px;
+}
+.eyebrow{
+  font-family:'Inter',sans-serif;
+  font-size:11px;letter-spacing:.32em;
+  text-transform:uppercase;font-weight:600;
+  color:var(--ink-faint);
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:14px;
+}
+.eyebrow::after{
+  content:"";flex:1;height:1px;background:var(--rule);
+}
+h1.title{
+  font-family:'Fraunces',serif;
+  font-weight:900;font-size:96px;line-height:.9;
+  letter-spacing:-.04em;margin-bottom:18px;
+}
+h1.title em{
+  font-style:italic;font-weight:400;
+  background:linear-gradient(90deg,var(--rust),var(--wine),var(--navy),var(--teal),var(--forest));
+  -webkit-background-clip:text;
+  background-clip:text;color:transparent;
+}
+@media (max-width:760px){h1.title{font-size:54px}}
+p.deck{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:24px;line-height:1.45;
+  color:var(--ink-soft);
+  max-width:720px;
+  font-weight:400;
+}
+@media (max-width:760px){p.deck{font-size:18px}}
+
+.intro{
+  margin-bottom:32px;
+}
+.intro p{
+  font-size:18px;line-height:1.7;
+  max-width:680px;color:var(--ink-soft);
+}
+.intro p strong{color:var(--ink)}
+.intro p + p{margin-top:14px}
+
+/* Series-level overview stats */
+.overview{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  margin:32px 0 16px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+@media (max-width:760px){.overview{grid-template-columns:repeat(2,1fr)}}
+.ov-stat{
+  padding:20px 18px;
+  border-right:1px solid var(--rule);
+}
+.ov-stat:last-child{border-right:none}
+@media (max-width:760px){
+  .ov-stat:nth-child(2){border-right:none}
+  .ov-stat:nth-child(1),.ov-stat:nth-child(2){border-bottom:1px solid var(--rule)}
+}
+.ov-num{
+  font-family:'Fraunces',serif;
+  font-weight:900;font-size:38px;line-height:.9;
+  letter-spacing:-.03em;
+  background:linear-gradient(90deg,var(--rust),var(--navy));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ov-label{
+  font-family:'Inter',sans-serif;
+  font-size:10.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-faint);
+  margin-top:6px;font-weight:600;
+}
+
+/* Big section headers (Quants / LRDI / VARC) */
+.cat-section{
+  margin:56px 0 22px;
+}
+.cat-section-header{
+  display:flex;align-items:baseline;gap:18px;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:14px;
+  margin-bottom:8px;
+}
+.cat-section-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;letter-spacing:.16em;
+  font-weight:600;color:var(--ink-faint);
+}
+.cat-section-title{
+  font-family:'Fraunces',serif;
+  font-weight:900;font-size:44px;line-height:1;
+  letter-spacing:-.03em;
+}
+.cat-section-title em{
+  font-style:italic;font-weight:400;
+}
+.cat-section.s-quants .cat-section-title em{color:var(--rust)}
+.cat-section.s-lrdi .cat-section-title em{color:var(--navy)}
+.cat-section.s-varc .cat-section-title em{color:var(--burgundy)}
+.cat-section-deck{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:18px;color:var(--ink-soft);
+  margin:0 0 24px;
+  max-width:780px;
+}
+
+/* Section status pill */
+.section-status{
+  font-family:'Inter',sans-serif;
+  font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:600;
+  background:var(--paper-2);
+  padding:4px 10px;border-radius:2px;
+  color:var(--ink-faint);
+  margin-left:auto;
+}
+.cat-section.s-quants .section-status{color:var(--rust);background:rgba(184,70,42,.08)}
+.cat-section.s-lrdi .section-status{color:var(--navy);background:rgba(29,63,110,.08)}
+.cat-section.s-varc .section-status{color:var(--burgundy);background:rgba(110,31,42,.08)}
+
+.volumes{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:22px;
+}
+@media (max-width:800px){.volumes{grid-template-columns:1fr}}
+
+.vol{
+  background:#fdfaf2;
+  border:1px solid var(--rule);
+  padding:30px 28px 26px;
+  text-decoration:none;
+  color:var(--ink);
+  display:flex;flex-direction:column;
+  position:relative;
+  transition:transform .25s ease, box-shadow .25s ease;
+  box-shadow:0 1px 0 rgba(20,32,40,.05), 0 4px 14px rgba(20,32,40,.04);
+}
+.vol:hover{
+  transform:translateY(-3px);
+  box-shadow:0 1px 0 rgba(20,32,40,.06), 0 12px 28px rgba(20,32,40,.08);
+}
+
+/* color variants — each volume picks one */
+.vol.percentages{border-top:4px solid var(--rust)}
+.vol.averages{border-top:4px solid var(--teal)}
+.vol.commercial{border-top:4px solid var(--wine)}
+.vol.mixtures{border-top:4px solid var(--forest)}
+.vol.ratio{border-top:4px solid var(--copper)}
+.vol.tsd{border-top:4px solid var(--olive)}
+.vol.work{border-top:4px solid var(--ochre)}
+.vol.numbers{border-top:4px solid var(--plum)}
+.vol.algebra{border-top:4px solid var(--bronze)}
+.vol.geometry{border-top:4px solid var(--rust-deep)}
+.vol.modern{border-top:4px solid var(--slate)}
+.vol.di{border-top:4px solid var(--navy)}
+.vol.lr{border-top:4px solid var(--purple)}
+.vol.rc{border-top:4px solid var(--burgundy)}
+.vol.va{border-top:4px solid var(--wine-deep)}
+
+.vol-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.18em;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.vol.percentages .vol-num,.vol.percentages .vol-title em,.vol.percentages .vol-cta{color:var(--rust)}
+.vol.averages .vol-num,.vol.averages .vol-title em,.vol.averages .vol-cta{color:var(--teal)}
+.vol.commercial .vol-num,.vol.commercial .vol-title em,.vol.commercial .vol-cta{color:var(--wine)}
+.vol.mixtures .vol-num,.vol.mixtures .vol-title em,.vol.mixtures .vol-cta{color:var(--forest)}
+.vol.ratio .vol-num,.vol.ratio .vol-title em,.vol.ratio .vol-cta{color:var(--copper)}
+.vol.tsd .vol-num,.vol.tsd .vol-title em,.vol.tsd .vol-cta{color:var(--olive)}
+.vol.work .vol-num,.vol.work .vol-title em,.vol.work .vol-cta{color:#8a6818}
+.vol.numbers .vol-num,.vol.numbers .vol-title em,.vol.numbers .vol-cta{color:var(--plum)}
+.vol.algebra .vol-num,.vol.algebra .vol-title em,.vol.algebra .vol-cta{color:var(--bronze)}
+.vol.geometry .vol-num,.vol.geometry .vol-title em,.vol.geometry .vol-cta{color:var(--rust-deep)}
+.vol.modern .vol-num,.vol.modern .vol-title em,.vol.modern .vol-cta{color:var(--slate)}
+.vol.di .vol-num,.vol.di .vol-title em,.vol.di .vol-cta{color:var(--navy)}
+.vol.lr .vol-num,.vol.lr .vol-title em,.vol.lr .vol-cta{color:var(--purple)}
+.vol.rc .vol-num,.vol.rc .vol-title em,.vol.rc .vol-cta{color:var(--burgundy)}
+.vol.va .vol-num,.vol.va .vol-title em,.vol.va .vol-cta{color:var(--wine-deep)}
+
+.vol-title{
+  font-family:'Fraunces',serif;
+  font-weight:900;font-size:34px;line-height:1;
+  letter-spacing:-.03em;
+  margin-bottom:12px;
+}
+.vol-title em{font-style:italic;font-weight:400}
+
+.vol-deck{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:16.5px;line-height:1.5;
+  color:var(--ink-soft);
+  margin-bottom:18px;
+}
+
+.vol-meta{
+  font-family:'Inter',sans-serif;
+  font-size:11.5px;color:var(--ink-faint);
+  letter-spacing:.04em;
+  border-top:1px dotted var(--rule);
+  padding-top:12px;
+  margin-top:auto;
+  display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.vol-meta span{display:inline-flex;gap:6px;align-items:baseline}
+.vol-meta strong{color:var(--ink);font-weight:600}
+
+.vol-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:14px;
+  font-family:'Inter',sans-serif;
+  font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:600;
+  padding:9px 14px;
+  align-self:flex-start;
+  border:1px solid currentColor;
+  transition:all .2s ease;
+}
+.vol:hover .vol-cta{
+  background:var(--ink);color:var(--paper);
+  border-color:var(--ink);
+}
+.vol-cta::after{
+  content:"→";
+  font-size:14px;
+}
+
+/* Coming-soon variant — non-link tile */
+.vol.upcoming{
+  cursor:default;
+  background:var(--paper-2);
+  border-style:dashed;
+  box-shadow:none;
+  opacity:.78;
+}
+.vol.upcoming:hover{
+  transform:none;
+  box-shadow:none;
+}
+.vol.upcoming .vol-cta{
+  border-color:var(--rule);
+  color:var(--ink-faint);
+  background:transparent;
+}
+.vol.upcoming:hover .vol-cta{
+  background:transparent;color:var(--ink-faint);
+  border-color:var(--rule);
+}
+.vol.upcoming .vol-cta::after{content:"·";font-size:14px}
+.vol.upcoming .upcoming-tag{
+  font-family:'Inter',sans-serif;
+  font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:700;
+  position:absolute;top:14px;right:18px;
+  color:var(--ink-faint);
+  background:var(--paper);
+  padding:2px 8px;border-radius:2px;
+  border:1px solid var(--rule);
+}
+
+footer.colophon{
+  margin-top:72px;padding-top:24px;
+  border-top:2px solid var(--ink);
+  font-family:'Inter',sans-serif;
+  font-size:11px;color:var(--ink-faint);
+  letter-spacing:.06em;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">A Teaching Series for the Common Admission Test</div>
+    <h1 class="title">The <em>CAT</em><br>Codex.</h1>
+    <p class="deck">A complete teaching companion across all three CAT sections — Quantitative Aptitude, Logical Reasoning &amp; Data Interpretation, and Verbal Ability &amp; Reading Comprehension. Each volume covers one topic in nine modules.</p>
+  </header>
+
+  <section class="intro">
+    <p>Each codex in this series is designed for the same workflow: open it before class to refresh, use it during class as a delivery aid, and hand it to students afterwards as revision material. The interactivity — collapsible solutions, sidebar navigation, keyboard shortcuts — is built for both teaching and self-study.</p>
+    <p>Every problem in the question banks carries its <strong>full reasoning</strong>. Every formula is paired with the CAT archetype it unlocks. Every trap is named, with the year and the typical wrong answer.</p>
+  </section>
+
+  <div class="overview">
+    <div class="ov-stat">
+      <div class="ov-num">15</div>
+      <div class="ov-label">Volumes available</div>
+    </div>
+    <div class="ov-stat">
+      <div class="ov-num">9</div>
+      <div class="ov-label">Modules per volume</div>
+    </div>
+    <div class="ov-stat">
+      <div class="ov-num">370+</div>
+      <div class="ov-label">Worked problems</div>
+    </div>
+    <div class="ov-stat">
+      <div class="ov-num">3</div>
+      <div class="ov-label">CAT sections covered</div>
+    </div>
+  </div>
+
+  <!-- ============ QUANTITATIVE APTITUDE ============ -->
+  <div class="cat-section s-quants">
+    <div class="cat-section-header">
+      <span class="cat-section-num">01</span>
+      <h2 class="cat-section-title"><em>Quantitative</em> Aptitude</h2>
+      <span class="section-status">11 of 11 published</span>
+    </div>
+    <p class="cat-section-deck">Twenty-two questions in 40 minutes. Arithmetic dominates, but algebra, geometry, and number systems still earn one set each. Each codex below opens with foundations and ends with a CAT problem bank.</p>
+
+    <div class="volumes">
+
+      <a href="cat_percentages_guide.html" class="vol percentages">
+        <div class="vol-num">VOL. I · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Percentages</em><br>Codex</h3>
+        <p class="vol-deck">From per-cent as a fraction to successive change, product constancy, and the elite CAT 2025 patterns.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~10–12 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_averages_guide.html" class="vol averages">
+        <div class="vol-num">VOL. II · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Averages</em><br>Codex</h3>
+        <p class="vol-deck">Sum-and-count thinking, weighted means, alligation, and the marquee CAT 2022 and 2023 problems.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~6–8 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_commercial_math_guide.html" class="vol commercial">
+        <div class="vol-num">VOL. III · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Commercial<br>Math</em> Codex</h3>
+        <p class="vol-deck">Profit, loss, discount, simple and compound interest — one unified topic with the same multiplier engine throughout.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~8–10 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_mixtures_alligations_guide.html" class="vol mixtures">
+        <div class="vol-num">VOL. IV · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Mixtures &amp;<br>Alligations</em> Codex</h3>
+        <p class="vol-deck">The chapter that sits between three others. Conservation, repeated replacement, and the alligation cross applied to its native home.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~6–8 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_ratio_proportion_guide.html" class="vol ratio">
+        <div class="vol-num">VOL. V · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Ratio &amp;<br>Proportion</em> Codex</h3>
+        <p class="vol-deck">The fundamental relation behind percentages, mixtures, and partnership. Direct, inverse, and compound — built on three model habits.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~7–9 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_tsd_guide.html" class="vol tsd">
+        <div class="vol-num">VOL. VI · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Time, Speed<br>&amp; Distance</em> Codex</h3>
+        <p class="vol-deck">Relative motion, circular tracks, boats and streams, races. The arithmetic chapter most reliant on careful diagramming.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~9–11 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_work_pipes_guide.html" class="vol work">
+        <div class="vol-num">VOL. VII · ARITHMETIC</div>
+        <h3 class="vol-title">The <em>Time &amp; Work</em><br>Codex</h3>
+        <p class="vol-deck">Work rates, pipes and cisterns, efficiency, wages. The LCM model that solves every variant in under sixty seconds.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~7–9 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_number_systems_guide.html" class="vol numbers">
+        <div class="vol-num">VOL. VIII · NUMBER SYSTEMS</div>
+        <h3 class="vol-title">The <em>Number<br>Systems</em> Codex</h3>
+        <p class="vol-deck">Divisibility, remainders, factors, digit-based problems, base systems. The discrete-math foundation of CAT Quant.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~10–12 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_algebra_guide.html" class="vol algebra">
+        <div class="vol-num">VOL. IX · ALGEBRA</div>
+        <h3 class="vol-title">The <em>Algebra</em><br>Codex</h3>
+        <p class="vol-deck">Linear and quadratic equations, inequalities, functions and graphs, logarithms, sequences and series.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~10–12 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_geometry_guide.html" class="vol geometry">
+        <div class="vol-num">VOL. X · GEOMETRY</div>
+        <h3 class="vol-title">The <em>Geometry &amp;<br>Mensuration</em> Codex</h3>
+        <p class="vol-deck">Triangles, circles, polygons, coordinate geometry; areas, volumes, and three-dimensional figures.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~10–12 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_modern_math_guide.html" class="vol modern">
+        <div class="vol-num">VOL. XI · MODERN MATH</div>
+        <h3 class="vol-title">The <em>Modern Math</em><br>Codex</h3>
+        <p class="vol-deck">Permutations and combinations, probability, set theory, and the high-leverage CAT counting archetypes.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~10–12 hrs</strong></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ LRDI ============ -->
+  <div class="cat-section s-lrdi">
+    <div class="cat-section-header">
+      <span class="cat-section-num">02</span>
+      <h2 class="cat-section-title">Logical Reasoning &amp; <em>Data Interpretation</em></h2>
+      <span class="section-status">2 of 2 published</span>
+    </div>
+    <p class="cat-section-deck">Twenty questions in 40 minutes across four sets. The single biggest score-spread on the CAT — decided as much by set-selection as by skill. Two volumes anchor this section.</p>
+
+    <div class="volumes">
+
+      <a href="cat_di_guide.html" class="vol di">
+        <div class="vol-num">VOL. I · LRDI</div>
+        <h3 class="vol-title">The <em>Data<br>Interpretation</em> Codex</h3>
+        <p class="vol-deck">Eight archetypes, the five-step method, and twelve real CAT sets from 2017 to 2024 — every sub-question solved.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>12</strong> CAT sets</span>
+          <span><strong>~12–15 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_lr_guide.html" class="vol lr">
+        <div class="vol-num">VOL. II · LRDI</div>
+        <h3 class="vol-title">The <em>Logical<br>Reasoning</em> Codex</h3>
+        <p class="vol-deck">Classic puzzle archetypes — seating, scheduling, blood relations, syllogisms, sequencing, and the new logic-DI hybrids.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>10</strong> CAT sets</span>
+          <span><strong>~10–12 hrs</strong></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ VARC ============ -->
+  <div class="cat-section s-varc">
+    <div class="cat-section-header">
+      <span class="cat-section-num">03</span>
+      <h2 class="cat-section-title"><em>Verbal Ability</em> &amp; Reading Comprehension</h2>
+      <span class="section-status">2 of 2 published</span>
+    </div>
+    <p class="cat-section-deck">Twenty-four questions in 40 minutes, with reading comprehension carrying three-quarters of the section. Two volumes — one on reading, one on usage — built as separate teaching tracks.</p>
+
+    <div class="volumes">
+
+      <a href="cat_rc_guide.html" class="vol rc">
+        <div class="vol-num">VOL. I · VARC</div>
+        <h3 class="vol-title">The <em>Reading<br>Comprehension</em> Codex</h3>
+        <p class="vol-deck">Passage architectures, question taxonomy, inference engines, and the high-leverage reading habits that move scores from 90 to 99.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>5</strong> passages</span>
+          <span><strong>~12–15 hrs</strong></span>
+        </div>
+      </a>
+
+      <a href="cat_va_guide.html" class="vol va">
+        <div class="vol-num">VOL. II · VARC</div>
+        <h3 class="vol-title">The <em>Verbal Ability</em><br>Codex</h3>
+        <p class="vol-deck">Para-jumbles, para-summary, odd-sentence, sentence-completion — the non-RC half of VARC, taught as four distinct skills.</p>
+        <span class="vol-cta">Open Volume</span>
+        <div class="vol-meta">
+          <span><strong>9</strong> modules</span>
+          <span><strong>25</strong> problems</span>
+          <span><strong>~8–10 hrs</strong></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <span>The CAT Codex Series · A teaching companion</span>
+    <span>Hosted via GitHub Pages</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
